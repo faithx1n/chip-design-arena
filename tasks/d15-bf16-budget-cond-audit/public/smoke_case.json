@@ -1,0 +1,16 @@
+{
+  "description": "Public smoke specification for d15-bf16-budget-cond-audit",
+  "defaults": {
+    "atol": 0.0005,
+    "rtol": 0.01,
+    "gain_tol": 0.0005,
+    "cond_warn_thresh": 20.0
+  },
+  "verdict_enum": [
+    "PASS",
+    "FAIL_NAN_INF",
+    "FAIL_HW_BUG",
+    "FAIL_GAIN_BIAS",
+    "VECTOR_ILL_CONDITIONED"
+  ]
+}

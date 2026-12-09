@@ -1,0 +1,18 @@
+{
+  "descending_example": {
+    "page_scores": [[10.0, 9.0, 8.0, 7.0], [6.0, 5.0, 4.0, 3.0], [2.0, 1.0, 0.0, -1.0]],
+    "threshold": 0.0,
+    "expected_fast_path_pages": 2,
+    "expected_slow_path_pages": 0,
+    "expected_per_page_path": ["init", "fast", "fast"],
+    "expected_skip_rate": 1.0
+  },
+  "ascending_example": {
+    "page_scores": [[1.0, 2.0, 3.0, 4.0], [5.0, 6.0, 7.0, 8.0], [9.0, 10.0, 11.0, 12.0]],
+    "threshold": 0.0,
+    "expected_fast_path_pages": 0,
+    "expected_slow_path_pages": 2,
+    "expected_per_page_path": ["init", "slow", "slow"],
+    "expected_skip_rate": 0.0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.0",
+  "task_id": "f16-axis-frame-arb-reset-closure",
+  "description": "Public smoke scenario for 2-channel AXI4-Stream frame arbiter & reset-safe controller.",
+  "scenarios": [
+    {
+      "name": "smoke_rr_two_frames",
+      "cfg_rr_mode": 1,
+      "ch0_frames": [
+        {"beats": ["0x10000001", "0x10000002", "0x10000003"], "tuser_last": 1}
+      ],
+      "ch1_frames": [
+        {"beats": ["0x20000010", "0x20000020"], "tuser_last": 0}
+      ],
+      "expected_order_tid": [0, 1],
+      "expected_frame_cnt": 2
+    }
+  ]
+}

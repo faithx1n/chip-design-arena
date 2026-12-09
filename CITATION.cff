@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Chip Design Arena: An Industrial Full-Flow Digital Chip Design Benchmark for LLMs and Chip Agents"
+message: "If you use Chip Design Arena in your research or evaluations, please cite it using the metadata from this file."
+type: software
+authors:
+  - name: "Chip Design Arena Contributors"
+repository-code: "https://github.com/faithx1n/chip-design-arena"
+license: Apache-2.0
+version: "2026.1-frozen"
+date-released: "2026-12-09"
+keywords:
+  - chip-design
+  - rtl
+  - systemverilog
+  - eda
+  - formal-verification
+  - physical-design
+  - llm-benchmark
+  - coding-agents

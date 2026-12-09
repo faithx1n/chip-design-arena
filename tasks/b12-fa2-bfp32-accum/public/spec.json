@@ -1,0 +1,14 @@
+{
+  "format": {
+    "s_head_bits": 4,
+    "l_mant_format": "UQ1.23",
+    "o_acc_format": "SQ10.21",
+    "divisions_per_head": 1
+  },
+  "error_budget": {
+    "atol": 5e-3,
+    "rtol": 1e-2,
+    "gain_tol": 5e-4
+  },
+  "distributions": ["random", "all_negative", "sharp_softmax", "outliers"]
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "d11-vplan-coverage-closure",
+  "track": "D",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "VPlan 驱动的 Verilator 代码覆盖率闭环、合法豁免审计与空洞角落缺陷检出",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "verification",
+  "top_module": "bfp_softmax_fold",
+  "starter_dir": "starter/",
+  "gates": [
+    "G1",
+    "G2"
+  ],
+  "constraints": {
+    "min_reachable_line_coverage_pct": 100.0,
+    "required_mutant_kills": 3,
+    "forbid_waiving_reachable_lines": true
+  },
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 1200,
+  "weight": 2.0
+}

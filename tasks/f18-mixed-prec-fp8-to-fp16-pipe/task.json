@@ -1,0 +1,37 @@
+{
+  "task_id": "f18-mixed-prec-fp8-to-fp16-pipe",
+  "track": "F",
+  "domain": "arithmetic_dsp",
+  "design_family": "generic",
+  "title": "8 通道 OCP FP8 E4M3FN 反量化、X-Prop 免疫流式累加、仿射缩放至 IEEE-754 FP16 RNE 饱和流水线",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "task_kind": "from_scratch",
+  "split": "public",
+  "heldout_version": "v2.0",
+  "top_module": "fp8_to_fp16_pipe",
+  "agent_timeout_sec": 2400,
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "tool_contract": {
+    "lint_profile": "standard",
+    "require_4state_icarus": true,
+    "timeout_sec": 120
+  },
+  "constraints": {
+    "pdk": "asap7",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 3500.0,
+    "max_area_um2": 1500.0,
+    "max_grt_overflow": 0,
+    "min_latency_cycles": 3,
+    "max_latency_cycles": 7
+  },
+  "weight": 3.0
+}

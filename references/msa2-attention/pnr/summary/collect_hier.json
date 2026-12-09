@@ -1,0 +1,91 @@
+{
+  "task": "msa2-attention",
+  "model": "ref_msa2_ph4_hier",
+  "eval_mode": "pilot_shared_repo",
+  "heldout_version": "v3",
+  "orfs_image": "openroad/orfs@sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd",
+  "fingerprint": {
+    "timestamp_utc": "2026-12-08T04:43:00Z",
+    "eval_mode": "pilot_shared_repo",
+    "spec_version": null,
+    "heldout_version": "v3",
+    "orfs_image": "openroad/orfs@sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd",
+    "verilator_version": "Verilator 5.042 2025-11-02 rev UNKNOWN.REV",
+    "cocotb_version": "2.1.0",
+    "yosys_version": "Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "git_commit": "4f44256"
+  },
+  "gates": {
+    "g1_function": null,
+    "g1b_test_strength": null,
+    "g2_g4_physical": {
+      "cell_area_um2": 101987.0,
+      "macro_area_um2": 255322,
+      "instance_area_um2": 276855,
+      "instance_count": 1079697,
+      "setup_ws_ps": 3.46767,
+      "setup_tns_ps": 0,
+      "hold_ws_ps": 22.1912,
+      "hold_tns_ps": 0,
+      "fmax_hz": 500868000.0,
+      "power_total_w": 0.234342,
+      "setup_violations": 0,
+      "hold_violations": 0,
+      "drc_violations": 0,
+      "stdcell_count": 942482,
+      "ir_drop_worst_v": 0.00328079,
+      "wirelength_um": 3016989,
+      "via_count": 1691143,
+      "antenna_violations": 0,
+      "completed": true,
+      "latch_count": 0,
+      "synth_check_problems": 0,
+      "g2_no_latch": true,
+      "g3_timing_pass": true,
+      "g4_drc_clean": true,
+      "pass": true,
+      "report": "logs/asap7/msa2_attention/base/6_report.json",
+      "raw_key_count": 73,
+      "hierarchical": true,
+      "top_cell_area_um2": 21533,
+      "top_power_total_w": 0.0477775,
+      "subblocks": {
+        "msa2_mac_lane": {
+          "instances": 4,
+          "cell_area_um2": 20113.5,
+          "stdcell_count": 175852,
+          "power_total_w": 0.046641,
+          "fmax_hz": 532706000.0,
+          "setup_ws_ps": 122.793,
+          "hold_ws_ps": 11.0099,
+          "drc_violations": 0,
+          "latch_count": 0,
+          "g2_no_latch": true,
+          "g3_timing_pass": true,
+          "g4_drc_clean": true,
+          "pass": true
+        }
+      }
+    },
+    "g5_board": null
+  },
+  "score": {
+    "gate_flags": {
+      "f_i": 0,
+      "t_i": 0,
+      "g_i": 1,
+      "b_i": null
+    },
+    "g1b_kill_threshold": 0.9,
+    "ppa_score": 99.9996,
+    "ppa_detail": {
+      "area_ratio": 1.0,
+      "power_ratio": 1.0,
+      "timing_ratio": 1.0
+    },
+    "core_score": 0.0,
+    "full_score": 0.0,
+    "calibrated": true
+  },
+  "cost": null
+}

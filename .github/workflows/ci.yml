@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-public-benchmark:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight EDA & Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends yosys iverilog
+          python -m pip install --upgrade pip
+          python -m pip install -r docker/requirements-eval.lock
+
+      - name: Anti-leakage & artifact hygiene gate
+        run: bash harness/check_no_hidden.sh
+
+      - name: Validate public task schemas & contracts
+        run: |
+          python3 harness/run_task.py --validate --split public
+          python3 harness/audit_tasks.py --split public --strict
+
+      - name: Run harness, verifier, leaderboard & reference oracle unit tests
+        run: |
+          pytest -v harness/tests/ references/msa2-attention/ref/test_oracle.py
+
+      - name: Smoke-test Harbor demo package export
+        run: |
+          python3 harness/export_harbor.py --demo --all --out /tmp/harbor_demo_ci
+          bash harness/export_task.sh c06-multi-frontend-synth /tmp/exam_c06_ci

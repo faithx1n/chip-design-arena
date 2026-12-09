@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "decode_samples": [
+    {"code": "0x00", "val": 0.0, "neg_zero": false},
+    {"code": "0x80", "val": 0.0, "neg_zero": true},
+    {"code": "0x01", "val": 0.001953125},
+    {"code": "0x07", "val": 0.013671875},
+    {"code": "0x08", "val": 0.015625},
+    {"code": "0x38", "val": 1.0},
+    {"code": "0x7E", "val": 448.0},
+    {"code": "0xFE", "val": -448.0},
+    {"code": "0x7F", "nan": true},
+    {"code": "0xFF", "nan": true}
+  ],
+  "encode_samples": [
+    {"x": 0.0009765625, "expected": "0x00", "note": "midpoint(0, 2^-9) -> even 0x00"},
+    {"x": 0.0029296875, "expected": "0x02", "note": "midpoint(1*2^-9, 2*2^-9) -> even 0x02"},
+    {"x": 1.0625, "expected": "0x38", "note": "midpoint(1.0, 1.125) -> even 0x38"},
+    {"x": 1.1875, "expected": "0x3A", "note": "midpoint(1.125, 1.25) -> even 0x3A"},
+    {"x": 1000.0, "expected": "0x7E", "note": "saturate +448"},
+    {"x": -1000.0, "expected": "0xFE", "note": "saturate -448"},
+    {"x": -1e-12, "expected": "0x80", "note": "underflow preserves negative zero"}
+  ]
+}

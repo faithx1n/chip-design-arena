@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "default_budget": {"atol": 0.005, "rtol": 0.01, "gain_tol": 0.0005, "rmse_tol": 0.002},
+  "scenarios": [
+    "legit_fp16_quant_noise -> pass=True",
+    "bug_0p1_pct_scale_bias (o_dut = 1.001 * o_ref) -> pass=False, reason includes gain_bias",
+    "bug_single_nan -> pass=False, reason includes non_finite"
+  ]
+}

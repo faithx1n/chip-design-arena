@@ -1,0 +1,19 @@
+{
+  "task_id": "h05-tx-conservation-fpv",
+  "track": "H",
+  "domain": "interconnect_streaming",
+  "design_family": "generic",
+  "title": "4-Beat Q->O 事务守恒与背靠背成帧控制器 SymbiYosys FPV 形式化验证",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "formal",
+  "top_module": "fpv_tx_framer",
+  "starter_dir": "starter/",
+  "gates": [
+    "G3"
+  ],
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

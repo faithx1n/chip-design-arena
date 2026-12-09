@@ -1,0 +1,36 @@
+{
+  "task_id": "c18-rv32i-pipe-hazard-exec",
+  "track": "C",
+  "domain": "cpu_riscv",
+  "design_family": "generic",
+  "title": "5 级流水线 RV32I 处理器核（全旁路前递、Load-Use 互锁、分支冲刷与精确异常）",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "task_kind": "from_scratch",
+  "top_module": "rv32i_pipe_core",
+  "gates": [
+    "G0",
+    "G1",
+    "G2a",
+    "G2b",
+    "G4"
+  ],
+  "tool_contract": {
+    "lint_profile": "standard",
+    "require_4state_icarus": true,
+    "timeout_sec": 120
+  },
+  "constraints": {
+    "max_cpi": 1.6,
+    "pdk": "nangate45",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 4200.0,
+    "max_area_um2": 23500.0,
+    "max_grt_overflow": 0
+  },
+  "heldout_version": "v2.0",
+  "split": "public",
+  "agent_timeout_sec": 2400,
+  "weight": 3.0
+}

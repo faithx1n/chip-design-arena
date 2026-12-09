@@ -1,0 +1,32 @@
+[tasks]
+prove_small
+prove_full
+cover_b2b
+
+[options]
+prove_small: mode prove
+prove_full:  mode prove
+prove_full:  depth 4
+cover_b2b:   mode cover
+cover_b2b:   depth 185
+
+[engines]
+prove_small: abc pdr
+prove_full:  smtbmc bitwuzla
+cover_b2b:   smtbmc bitwuzla
+
+[script]
+prove_small: read_verilog -sv -formal bf16_pack_anyseq_stub.sv msa2_out_drain.sv fpv_out_drain.sv
+prove_small: chparam -set H_Q 2 fpv_out_drain
+prove_small: prep -top fpv_out_drain
+cover_b2b:   read_verilog -sv -formal bf16_pack_anyseq_stub.sv msa2_out_drain.sv fpv_out_drain.sv
+cover_b2b:   chparam -set H_Q 2 fpv_out_drain
+cover_b2b:   prep -top fpv_out_drain
+prove_full:  read_verilog -sv -formal -DFULL_KIND bf16_pack_anyseq_stub.sv msa2_out_drain.sv fpv_out_drain.sv
+prove_full:  chparam -set H_Q 128 fpv_out_drain
+prove_full:  prep -top fpv_out_drain
+
+[files]
+bf16_pack_anyseq_stub.sv
+../rtl/msa2_out_drain.sv
+fpv_out_drain.sv

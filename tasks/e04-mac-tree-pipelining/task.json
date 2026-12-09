@@ -1,0 +1,31 @@
+{
+  "task_id": "e04-mac-tree-pipelining",
+  "track": "E",
+  "domain": "arithmetic_dsp",
+  "design_family": "generic",
+  "title": "16 通道 8x8 MAC 规约树深度流水线平衡重构",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "refactor",
+  "top_module": "mac16_tree",
+  "starter_dir": "starter/",
+  "gates": [
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "constraints": {
+    "max_latency_cycles": 5,
+    "min_ltp_reduction_pct": 45.0,
+    "pdk": "nangate45",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 2000.0,
+    "max_area_um2": 16500.0,
+    "max_grt_overflow": 0
+  },
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 1800,
+  "weight": 2.0
+}

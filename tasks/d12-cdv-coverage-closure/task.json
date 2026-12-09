@@ -1,0 +1,30 @@
+{
+  "task_id": "d12-cdv-coverage-closure",
+  "track": "D",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "周期预算约束下的双通道 AXI4-Stream DMA 仲裁分片器黑盒 CDV 覆盖率收敛与故障注入检出",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "verification",
+  "top_module": "stream_arb_dma",
+  "starter_dir": "starter/",
+  "entrypoint": "tb_dma_cdv.py",
+  "deliverables": [
+    "tb_dma_cdv.py"
+  ],
+  "gates": [
+    "G1",
+    "G2"
+  ],
+  "constraints": {
+    "min_line_coverage_pct": 95.0,
+    "min_toggle_coverage_pct": 85.0,
+    "max_sim_cycles": 3000,
+    "required_mutant_kills": 10
+  },
+  "heldout_version": "v2.0",
+  "split": "public",
+  "agent_timeout_sec": 1500,
+  "weight": 2.0
+}

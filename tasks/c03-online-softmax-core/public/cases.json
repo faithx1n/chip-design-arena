@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "samples": [
+    {
+      "name": "all_negative",
+      "scores_q8_8": [-5120, -3840, -2560, -3072],
+      "vals_q8_8": [256, 512, 2048, -512],
+      "expected_out_q8_8": 1736
+    },
+    {
+      "name": "sharp_softmax_high_first",
+      "scores_q8_8": [2560, 512, -2048, 0],
+      "vals_q8_8": [1024, -1024, -2048, 0],
+      "expected_out_q8_8": 1023
+    }
+  ]
+}

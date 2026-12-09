@@ -1,0 +1,35 @@
+{
+  "task_id": "f16-axis-frame-arb-reset-closure",
+  "track": "F",
+  "domain": "interconnect_streaming",
+  "design_family": "generic",
+  "title": "双通道变长 AXI4-Stream 帧原子仲裁器、定帧器与异步复位无毛刺闭环子系统",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "task_kind": "from_scratch",
+  "split": "public",
+  "heldout_version": "v2.0",
+  "top_module": "axis_frame_arb_top",
+  "agent_timeout_sec": 2400,
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "tool_contract": {
+    "lint_profile": "standard",
+    "require_4state_icarus": true,
+    "timeout_sec": 120
+  },
+  "constraints": {
+    "pdk": "nangate45",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 1150.0,
+    "max_area_um2": 2400.0,
+    "max_grt_overflow": 0
+  },
+  "weight": 3.0
+}

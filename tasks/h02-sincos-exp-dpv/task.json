@@ -1,0 +1,19 @@
+{
+  "task_id": "h02-sincos-exp-dpv",
+  "track": "H",
+  "domain": "arithmetic_dsp",
+  "design_family": "generic",
+  "title": "64 项 exp(-x) 单调非增 Q1.15 LUT 单元 SymbiYosys 关系型 DPV 形式化验证",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "formal",
+  "top_module": "dpv_exp",
+  "starter_dir": "starter/",
+  "gates": [
+    "G3"
+  ],
+  "heldout_version": "v1",
+  "split": "public_demo",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

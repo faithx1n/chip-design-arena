@@ -1,0 +1,22 @@
+{
+  "description": "FP8 E4M3FN reference sample encodings for d06-adversarial-vector-gen",
+  "sample_fp8_hex": {
+    "subnormal_min": "0x01",
+    "subnormal_max": "0x07",
+    "one_pos": "0x38",
+    "one_neg": "0xB8",
+    "twelve_pos": "0x54",
+    "sixteen_pos": "0x58",
+    "max_finite_448": "0x7E",
+    "forbidden_nan_pos": "0x7F",
+    "forbidden_nan_neg": "0xFF"
+  },
+  "mandatory_regimes": [
+    "outlier_channels (|v| >= 12)",
+    "all_negative_scores (max(score) < -10)",
+    "sharp_spike_boundary (n_pages >= 2, max(P) > 0.99 on first/last page)",
+    "fp8_subnormals (0x01..0x07 present)",
+    "large_positions (pos >= 900000)",
+    "single_page (n_pages == 1)"
+  ]
+}

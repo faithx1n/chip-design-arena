@@ -1,0 +1,48 @@
+{
+  "target_device": "xck26-sfvc784-2LV-c",
+  "utilization": {
+    "clb_luts": {
+      "used": 114008,
+      "available": 117120,
+      "util_pct": 97.34,
+      "within_kv260_budget": true
+    },
+    "clb_registers": {
+      "used": 70820,
+      "available": 234240,
+      "util_pct": 30.23,
+      "within_kv260_budget": true
+    },
+    "bram36_equiv": {
+      "used": 30,
+      "available": 144,
+      "util_pct": 20.83,
+      "within_kv260_budget": true
+    },
+    "uram": {
+      "used": 8,
+      "available": 64,
+      "util_pct": 12.5,
+      "within_kv260_budget": true
+    },
+    "dsp": {
+      "used": 78,
+      "available": 1248,
+      "util_pct": 6.25,
+      "within_kv260_budget": true
+    }
+  },
+  "timing": {
+    "wns_ns": 0.03,
+    "tns_ns": 0.0,
+    "setup_failing_endpoints": 0,
+    "setup_total_endpoints": 160676,
+    "whs_ns": 0.01,
+    "ths_ns": 0.0,
+    "hold_failing_endpoints": 0,
+    "hold_total_endpoints": 160676,
+    "timing_met": true
+  },
+  "resources_fit_kv260": true,
+  "passed": true
+}

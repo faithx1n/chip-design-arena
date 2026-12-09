@@ -1,0 +1,33 @@
+{
+  "task_id": "f13-fa3-mac-softmax-pingpong",
+  "track": "F",
+  "domain": "ai_accelerator",
+  "design_family": "msa2-attention",
+  "title": "FA-3 风格 MAC 阵列与 Softmax 异构单元零新增乘法器乒乓填泡重构",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "task_kind": "refactor",
+  "top_module": "fa3_group_engine",
+  "starter_dir": "starter/",
+  "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "constraints": {
+    "min_latency_reduction_pct": 21.0,
+    "max_gate_overhead_pct": 2.0,
+    "max_mul_cells": 5,
+    "pdk": "asap7",
+    "sta_mode": "global_route_sta",
+    "clock_period_ps": 5600.0,
+    "max_area_um2": 2600.0,
+    "max_grt_overflow": 0,
+    "corners": "ss_ff"
+  },
+  "heldout_version": "v2.0",
+  "split": "public",
+  "agent_timeout_sec": 2100,
+  "weight": 3.0
+}

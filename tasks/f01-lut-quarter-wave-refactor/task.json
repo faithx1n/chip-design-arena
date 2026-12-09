@@ -1,0 +1,31 @@
+{
+  "task_id": "f01-lut-quarter-wave-refactor",
+  "track": "F",
+  "domain": "arithmetic_dsp",
+  "design_family": "generic",
+  "title": "Sin/Cos 全波组合 ROM 四分之一波对称 PPA 面积重构",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "refactor",
+  "top_module": "sincos_unit",
+  "starter_dir": "starter/",
+  "gates": [
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "constraints": {
+    "max_abs_err_lsb": 1,
+    "min_gate_reduction_pct": 25.0,
+    "pdk": "sky130hd",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 5200.0,
+    "max_area_um2": 3500.0,
+    "max_grt_overflow": 0
+  },
+  "heldout_version": "v1",
+  "split": "public_demo",
+  "agent_timeout_sec": 1500,
+  "weight": 2.0
+}

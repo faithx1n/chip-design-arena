@@ -1,0 +1,11 @@
+{
+  "default_params": {"n_sin": 64, "n_exp": 64},
+  "budgets": {
+    "max_total_rom_bits_64_64": 3072,
+    "max_sin_err": 2e-4,
+    "max_cos_err": 2e-4,
+    "max_exp_err": 3e-4
+  },
+  "sample_sin_angles": [0.0, 0.5235987755982988, 1.5707963267948966, 3.141592653589793, -2.356194490192345],
+  "sample_exp_inputs": [0.0, -0.5, -1.0, -4.5, -10.0, -16.0]
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "c16-nonblocking-l1-cache-mshr",
+  "track": "C",
+  "domain": "memory_subsystem",
+  "design_family": "generic",
+  "title": "零起手 2-Way 非阻塞 L1 数据缓存与 2 项 MSHR（Hit-Under-Miss、乱序回填与脏行写回）RTL",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "agent_timeout_sec": 2400,
+  "task_kind": "from_scratch",
+  "top_module": "l1_dcache_top",
+  "gates": [
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "constraints": {
+    "clock_period_ps": 2900.0,
+    "max_area_um2": 11500.0,
+    "pdk": "nangate45",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "max_grt_overflow": 0
+  },
+  "heldout_version": "v2.0",
+  "split": "public",
+  "weight": 3.0
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "d03-error-bias-detector",
+  "track": "D",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "混合精度数值误差判别器与系统性增益偏移检测器",
+  "version": "1.0.0",
+  "difficulty": "easy",
+  "task_kind": "verification",
+  "gates": [
+    "G2"
+  ],
+  "entrypoint": "verdict.py",
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 900,
+  "weight": 1.0
+}

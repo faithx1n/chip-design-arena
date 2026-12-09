@@ -1,0 +1,29 @@
+{
+  "default_msa2": {
+    "n_tokens": 16,
+    "d_rot": 64,
+    "d_val": 192,
+    "n_pages": 1,
+    "ping_pong": true,
+    "expected": {
+      "rot_bytes_per_token": 192,
+      "val_bytes_per_token": 192,
+      "asym_bytes_per_token": 384,
+      "naive_bytes_per_token": 1024,
+      "asym_rot_sram_bytes": 6144,
+      "asym_val_sram_bytes": 6144,
+      "asym_total_bytes": 12288,
+      "naive_total_bytes": 32768,
+      "saving_ratio": 0.625
+    }
+  },
+  "q10_12_vectors": [
+    {"value": 0.0, "expected_le_hex": "000000"},
+    {"value": 1.0, "expected_le_hex": "001000"},
+    {"value": -1.0, "expected_le_hex": "00f0ff"},
+    {"value": 633.56767578125, "expected_le_hex": "159927"},
+    {"value": -633.56767578125, "expected_le_hex": "eb66d8"},
+    {"value": 3000.0, "expected_le_hex": "ffff7f"},
+    {"value": -3000.0, "expected_le_hex": "000080"}
+  ]
+}

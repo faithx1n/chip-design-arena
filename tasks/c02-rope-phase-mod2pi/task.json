@@ -1,0 +1,28 @@
+{
+  "task_id": "c02-rope-phase-mod2pi",
+  "track": "C",
+  "domain": "ai_accelerator",
+  "design_family": "msa2-attention",
+  "title": "1M 上下文 RoPE 相位精确约简至 Q0.16（抗 FP32 相位坍塌）硬件单元 RTL",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "agent_timeout_sec": 2100,
+  "task_kind": "from_scratch",
+  "top_module": "rope_phase_unit",
+  "gates": [
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "heldout_version": "v2.0",
+  "split": "public",
+  "constraints": {
+    "pdk": "asap7",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 2600.0,
+    "max_area_um2": 1400.0,
+    "max_grt_overflow": 0
+  },
+  "weight": 3.0
+}

@@ -1,0 +1,218 @@
+{
+  "target_board": "AMD Kria KV260 (xck26-sfvc784-2LV-c)",
+  "bitstream": "bitstreams/msa2_kv260.bit",
+  "magic_hex": "0x4d534132",
+  "shell_version_hex": "0x00030001",
+  "pl_clock_mhz": 100.0,
+  "overlay_load_ms": 1374.8,
+  "temp_before_c": 27.62,
+  "temp_after_c": 28.66,
+  "budget": {
+    "atol": 0.0005,
+    "rtol": 0.01,
+    "gain_lim": 0.0005
+  },
+  "total_cases": 9,
+  "passed_cases": 9,
+  "all_passed": true,
+  "cases": [
+    {
+      "name": "random",
+      "pages": 128,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.00082332,
+        "rmse": 0.00012382,
+        "rel_l2": 0.00169389,
+        "gain_err": 7.848e-05,
+        "bf16_exact_match_ratio": 0.824463
+      },
+      "hw_cycles_total": 638789,
+      "hw_cycles_compute": 638781,
+      "hw_latency_ms": 6.3879,
+      "wall_latency_ms": 6.7218,
+      "effective_gmac_s": 18.385,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x20000200"
+    },
+    {
+      "name": "all_zero",
+      "pages": 4,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.0,
+        "rmse": 0.0,
+        "rel_l2": 0.0,
+        "gain_err": 0.0,
+        "bf16_exact_match_ratio": 1.0
+      },
+      "hw_cycles_total": 27593,
+      "hw_cycles_compute": 27585,
+      "hw_latency_ms": 0.2759,
+      "wall_latency_ms": 0.5741,
+      "effective_gmac_s": 13.301,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x01000200"
+    },
+    {
+      "name": "extreme",
+      "pages": 4,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.33333333,
+        "rmse": 0.04393768,
+        "rel_l2": 0.00010136,
+        "gain_err": 4.6e-06,
+        "bf16_exact_match_ratio": 1.0
+      },
+      "hw_cycles_total": 27593,
+      "hw_cycles_compute": 27585,
+      "hw_latency_ms": 0.2759,
+      "wall_latency_ms": 0.5712,
+      "effective_gmac_s": 13.301,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x01000200"
+    },
+    {
+      "name": "block_boundary",
+      "pages": 16,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.67986711,
+        "rmse": 0.03064051,
+        "rel_l2": 6.928e-05,
+        "gain_err": 3.43e-06,
+        "bf16_exact_match_ratio": 0.999674
+      },
+      "hw_cycles_total": 86741,
+      "hw_cycles_compute": 86733,
+      "hw_latency_ms": 0.8674,
+      "wall_latency_ms": 1.1805,
+      "effective_gmac_s": 16.924,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x04000200"
+    },
+    {
+      "name": "outliers",
+      "pages": 8,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.53140522,
+        "rmse": 0.03027436,
+        "rel_l2": 0.00045553,
+        "gain_err": 1.27e-05,
+        "bf16_exact_match_ratio": 0.955566
+      },
+      "hw_cycles_total": 47309,
+      "hw_cycles_compute": 47301,
+      "hw_latency_ms": 0.4731,
+      "wall_latency_ms": 0.7886,
+      "effective_gmac_s": 15.515,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x02000200"
+    },
+    {
+      "name": "all_negative",
+      "pages": 8,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.00391999,
+        "rmse": 0.00114514,
+        "rel_l2": 0.00138961,
+        "gain_err": 1.004e-05,
+        "bf16_exact_match_ratio": 0.998332
+      },
+      "hw_cycles_total": 47309,
+      "hw_cycles_compute": 47301,
+      "hw_latency_ms": 0.4731,
+      "wall_latency_ms": 0.7812,
+      "effective_gmac_s": 15.515,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x02000200"
+    },
+    {
+      "name": "sharp_softmax",
+      "pages": 8,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.00342054,
+        "rmse": 0.00014504,
+        "rel_l2": 0.00018433,
+        "gain_err": 3.201e-05,
+        "bf16_exact_match_ratio": 0.968872
+      },
+      "hw_cycles_total": 47309,
+      "hw_cycles_compute": 47301,
+      "hw_latency_ms": 0.4731,
+      "wall_latency_ms": 0.8549,
+      "effective_gmac_s": 15.515,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x02000200"
+    },
+    {
+      "name": "varlen_short",
+      "pages": 3,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 0.00241181,
+        "rmse": 0.00038535,
+        "rel_l2": 0.00166285,
+        "gain_err": 8.62e-06,
+        "bf16_exact_match_ratio": 0.945516
+      },
+      "hw_cycles_total": 22664,
+      "hw_cycles_compute": 22656,
+      "hw_latency_ms": 0.2266,
+      "wall_latency_ms": 0.5437,
+      "effective_gmac_s": 12.145,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x00c00200"
+    },
+    {
+      "name": "subnormal_tiny",
+      "pages": 4,
+      "passed": true,
+      "accuracy": {
+        "passed": true,
+        "nan_inf_count": 0,
+        "exceed_count": 0,
+        "max_abs_err": 2.06e-06,
+        "rmse": 2.9e-07,
+        "rel_l2": 0.00015668,
+        "gain_err": 5.7e-06,
+        "bf16_exact_match_ratio": 0.956868
+      },
+      "hw_cycles_total": 27593,
+      "hw_cycles_compute": 27585,
+      "hw_latency_ms": 0.2759,
+      "wall_latency_ms": 0.6033,
+      "effective_gmac_s": 13.301,
+      "status_hex": "0x03000006",
+      "beats_in_hex": "0x01000200"
+    }
+  ]
+}

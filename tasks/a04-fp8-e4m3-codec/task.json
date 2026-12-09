@@ -1,0 +1,18 @@
+{
+  "task_id": "a04-fp8-e4m3-codec",
+  "track": "A",
+  "domain": "arithmetic_dsp",
+  "design_family": "generic",
+  "title": "FP8 E4M3FN 全 256 码点精确编解码与 RNE 舍入建模",
+  "version": "1.0.0",
+  "difficulty": "easy",
+  "task_kind": "spec_audit",
+  "gates": [
+    "G1"
+  ],
+  "entrypoint": "codec.py",
+  "heldout_version": "v1",
+  "split": "public_demo",
+  "agent_timeout_sec": 600,
+  "weight": 1.0
+}

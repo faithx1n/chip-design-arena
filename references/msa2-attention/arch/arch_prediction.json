@@ -1,0 +1,83 @@
+{
+  "schema_version": "g0-arch-prediction-v3",
+  "task_id": "msa2-attention",
+  "submission_id": "v3_m4_aligned_ph2",
+  "arch_name": "V3_4x64_GrpPipe_PreRotKV_FA2_BFP32_BF16",
+  "parameters": {
+    "H_Q": 128,
+    "P_H": 4,
+    "P_D": 64,
+    "kv_prerotated": true,
+    "output_dtype": "BF16",
+    "accumulator_mode": "FA2_BFP32_Q10_21_4b_exp",
+    "kv_pingpong": true,
+    "group_pipeline": true,
+    "comp_cyc": 149,
+    "fold_cyc": 144
+  },
+  "predictions": {
+    "full_128p_cycles": 636483,
+    "short_3p_cycles": 20358,
+    "v2_baseline_128p_cycles": 682192,
+    "asic_asap7": {
+      "target_freq_mhz": 555.6,
+      "stdcell_area_um2": 101400,
+      "v2_synth_stdcell_area_um2": 119033,
+      "stdcell_area_reduction_vs_v2_pct": 14.81,
+      "stdcell_breakdown_um2": {
+        "mac_lanes_total": 85600,
+        "shared_fold_drain_ctrl": 15800
+      },
+      "macro_count": 13,
+      "v2_macro_count": 19,
+      "macro_phys_kib": 169.0,
+      "v2_macro_phys_kib": 181.0,
+      "macro_area_um2": 62073.15,
+      "v2_macro_area_um2": 71409.0,
+      "macro_area_reduction_pct": 13.07,
+      "kv_macro_pins_reduction": "5120 -> 2048 (-60%)",
+      "macros": [
+        {
+          "mem": "Q",
+          "copies": 1,
+          "depth": 512,
+          "width": 512,
+          "macro": "fakeram_512x128",
+          "macro_count": 4,
+          "phys_kib": 32.0,
+          "macro_area_um2": 11172.0
+        },
+        {
+          "mem": "KV",
+          "copies": 2,
+          "depth": 64,
+          "width": 512,
+          "macro": "fakeram7_64x256",
+          "macro_count": 4,
+          "phys_kib": 8.0,
+          "macro_area_um2": 6224.4
+        },
+        {
+          "mem": "O_ACC",
+          "copies": 1,
+          "depth": 1536,
+          "width": 512,
+          "macro": "fakeram_2048x128",
+          "macro_count": 4,
+          "phys_kib": 128.0,
+          "macro_area_um2": 44315.6
+        },
+        {
+          "mem": "ML",
+          "copies": 1,
+          "depth": 128,
+          "width": 64,
+          "macro": "fakeram7_128x64",
+          "macro_count": 1,
+          "phys_kib": 1.0,
+          "macro_area_um2": 361.15
+        }
+      ]
+    }
+  }
+}

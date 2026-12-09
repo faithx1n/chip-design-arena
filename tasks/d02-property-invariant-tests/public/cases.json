@@ -1,0 +1,10 @@
+{
+  "description": "Public sanity metadata for d02-property-invariant-tests",
+  "rope_convention": "half_split",
+  "default_theta": 10000.0,
+  "example_shapes": {
+    "rope": {"x": [8, 16], "pos": [8]},
+    "softmax": {"logits": [4, 16]},
+    "attn": {"q": [4, 16], "k": [8, 16], "v": [8, 12]}
+  }
+}

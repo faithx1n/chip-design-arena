@@ -1,0 +1,19 @@
+{
+  "task_id": "h07-rtl-synth-lec1",
+  "track": "H",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "RTL 与综合后门级网表 Yosys EQY 逻辑等价性检查（LEC-1）",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "formal",
+  "top_module": "alu_core",
+  "starter_dir": "starter/",
+  "gates": [
+    "G5a"
+  ],
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 1200,
+  "weight": 2.0
+}

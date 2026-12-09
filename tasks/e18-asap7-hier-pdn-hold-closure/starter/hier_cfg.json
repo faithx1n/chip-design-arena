@@ -1,0 +1,8 @@
+{
+  "die_area": [0.0, 0.0, 260.0, 240.0],
+  "core_area": [10.0, 10.0, 250.0, 230.0],
+  "place_density": 0.65,
+  "cell_pad": 0,
+  "hold_slack_margin_ps": 0.0,
+  "max_routing_layer": "M9"
+}

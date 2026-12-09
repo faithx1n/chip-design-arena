@@ -1,0 +1,18 @@
+{
+  "task_id": "d15-bf16-budget-cond-audit",
+  "track": "D",
+  "domain": "eda_verification",
+  "design_family": "msa2-attention",
+  "title": "BF16 注意力三联数值门禁、灾难性抵消条件数审计与 RNE 截断偏置检测器",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "verification",
+  "gates": [
+    "G2"
+  ],
+  "entrypoint": "bf16_auditor.py",
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

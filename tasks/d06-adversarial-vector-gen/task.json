@@ -1,0 +1,18 @@
+{
+  "task_id": "d06-adversarial-vector-gen",
+  "track": "D",
+  "domain": "ai_accelerator",
+  "design_family": "msa2-attention",
+  "title": "FP8 E4M3FN 注意力对抗测试向量生成器（6 类边界压力分布）",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "verification",
+  "entrypoint": "gen_adversarial.py",
+  "gates": [
+    "G2"
+  ],
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

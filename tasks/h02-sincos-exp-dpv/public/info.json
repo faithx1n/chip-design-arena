@@ -1,0 +1,6 @@
+{
+  "version": "v1",
+  "sby_engine": "smtbmc bitwuzla",
+  "top_module": "dpv_exp",
+  "note": "Submit dpv_exp.sv containing relational monotonicity, x==0 exactness, non-zero floor / no-wraparound assertions, and reachable cover statements instantiating exp_lut_unit."
+}

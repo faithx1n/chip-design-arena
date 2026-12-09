@@ -1,0 +1,24 @@
+{
+  "task_id": "c06-multi-frontend-synth",
+  "track": "C",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "跨前端可综合修复（Yosys -defer -sv、零推断 Latch 与 Verilator -Wall 洁净签核）",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "debug",
+  "top_module": "synth_clean_unit",
+  "starter_dir": "starter/",
+  "tool_contract": {
+    "lint_profile": "strict_wall",
+    "yosys_defer": true
+  },
+  "gates": [
+    "G1",
+    "G2"
+  ],
+  "heldout_version": "v1",
+  "split": "public_demo",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

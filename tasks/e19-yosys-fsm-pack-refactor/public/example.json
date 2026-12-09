@@ -1,0 +1,4 @@
+{
+  "description": "Public smoke vector for E19",
+  "note": "Each lane holds 32 signed int8 weights; 4 steps of 8 signed int8 inputs produce 4 signed 20-bit dot products."
+}

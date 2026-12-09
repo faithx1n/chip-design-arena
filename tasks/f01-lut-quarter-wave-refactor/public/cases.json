@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "samples": [
+    {"phase": 0,   "sin_q14": 0,      "cos_q14": 16384},
+    {"phase": 32,  "sin_q14": 11585,  "cos_q14": 11585},
+    {"phase": 64,  "sin_q14": 16384,  "cos_q14": 0},
+    {"phase": 128, "sin_q14": 0,      "cos_q14": -16384},
+    {"phase": 192, "sin_q14": -16384, "cos_q14": 0}
+  ],
+  "min_gate_reduction_pct": 25.0
+}

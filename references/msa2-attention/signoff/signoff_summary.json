@@ -1,0 +1,162 @@
+{
+  "milestone": "M6_POST_PNR_SIGNOFF",
+  "design": "msa2_attention (P_H=4, hierarchical BLOCKS=msa2_mac_lane, ASAP7 7nm)",
+  "timestamp_utc": "2026-12-08T06:24:22Z",
+  "pass": true,
+  "gates": {
+    "g5a_lec2_post_pnr": true,
+    "g5b_gls_4state_lane": true,
+    "g5b_gls_4state_top": true,
+    "g5b_sdf_and_vcd_power": true
+  },
+  "m6a_lec2": {
+    "stage": "M6a_LEC2",
+    "pass": true,
+    "proofs": {
+      "msa2_mac_lane": {
+        "pass": true,
+        "cutpoint_inputs": 15875,
+        "cutpoint_outputs": 30324,
+        "aig_ands": 358637,
+        "cec_time_s": 0.14,
+        "total_time_s": 54
+      },
+      "msa2_attention_top": {
+        "pass": true,
+        "cutpoint_inputs": 10132,
+        "cutpoint_outputs": 18324,
+        "aig_ands": 461554,
+        "cec_time_s": 0.15,
+        "total_time_s": 64
+      }
+    },
+    "eco_fault_injection_negatives": {
+      "lane_and2_to_or2_caught": true,
+      "top_buf_to_inv_caught": true,
+      "caught_count": 2,
+      "total_count": 2
+    }
+  },
+  "m6b1_gls_lane": {
+    "stage": "M6b1_GLS_LANE",
+    "pass": true,
+    "cycles": 330,
+    "pages_simulated": 2,
+    "checked_vectors": 26,
+    "zero_x_z": true,
+    "bit_exact_vs_rtl": true,
+    "vcd_bytes": 73562657,
+    "elapsed_s": 34
+  },
+  "m6b2_gls_top": {
+    "stage": "M6b2_GLS_TOP",
+    "pass": true,
+    "hierarchical_top_gls": {
+      "pass": true,
+      "q1_cycles": 15430,
+      "q2_cycles": 10499,
+      "total_output_beats": 1536,
+      "zero_x_z": true,
+      "queries": {
+        "q1": {
+          "pass": true,
+          "beats": 768,
+          "exceed_count": 0,
+          "nan_inf_count": 0,
+          "max_abs_err": 0.003865,
+          "gain_err": 2.7e-05
+        },
+        "q2": {
+          "pass": true,
+          "beats": 768,
+          "exceed_count": 0,
+          "nan_inf_count": 0,
+          "max_abs_err": 0.003981,
+          "gain_err": 3e-06
+        }
+      },
+      "vcd_bytes": 17657064,
+      "elapsed_s": 243
+    },
+    "flat_890k_cocheck": {
+      "pass": true,
+      "stdcell_instances": 889777,
+      "ff_instances": 63660,
+      "fakeram_macros": 13,
+      "zero_x_z": true,
+      "elapsed_s": 74
+    }
+  },
+  "m6b3_sdf_vcd_power": {
+    "stage": "M6b3_SDF_AND_VCD_POWER",
+    "pass": true,
+    "post_pnr_sdf_audit": {
+      "msa2_mac_lane": {
+        "setup_wns_ps": 122.79,
+        "hold_wns_ps": 11.01,
+        "vcd_annotated_pins": 590677,
+        "file_bytes": 127803157,
+        "cell_blocks": 170611,
+        "interconnect_arcs": 414640,
+        "iopath_arcs": 895627,
+        "setuphold_checks": 59452,
+        "max_interconnect_ps": 139.802,
+        "max_cell_iopath_ps": 179.929
+      },
+      "msa2_attention_top": {
+        "setup_wns_ps": 3.47,
+        "hold_wns_ps": 22.19,
+        "vcd_annotated_pins": 608032,
+        "file_bytes": 135007141,
+        "cell_blocks": 205987,
+        "interconnect_arcs": 368484,
+        "iopath_arcs": 1013785,
+        "setuphold_checks": 44350,
+        "max_interconnect_ps": 1292.905,
+        "max_cell_iopath_ps": 673.793
+      }
+    },
+    "submodule_sdf_gls_500mhz": {
+      "module": "msa2_exp_pipe",
+      "pass": true,
+      "sdf_errors": 0,
+      "timing_violations_500mhz": 0,
+      "x_errors": 0,
+      "bit_exact_vs_rtl": true,
+      "observed_delay_events": 272,
+      "observed_max_clk_to_out_ps": 45.0,
+      "overclock_negative_caught": true,
+      "overclock_timing_violations": 1215
+    },
+    "vcd_dynamic_power": {
+      "corner": "ASAP7_RVT_FF_0.77V_0C_500MHz",
+      "lane_vcd_annotated_pins": 590677,
+      "top_vcd_annotated_pins": 608032,
+      "lane_static_mw": 46.6,
+      "lane_vcd_mw": 40.2,
+      "top_static_mw": 47.8,
+      "top_vcd_mw": 46.5,
+      "chip_static_total_mw": 234.2,
+      "chip_vcd_total_mw": 207.3,
+      "vcd_vs_static_delta_pct": -11.49,
+      "query_128p_energy_static_uj": 297.61,
+      "query_128p_energy_vcd_uj": 263.43,
+      "lane_vcd_breakdown_mw": {
+        "Sequential": 11.7,
+        "Combinational": 16.7,
+        "Clock": 11.8,
+        "Macro": 0.0,
+        "Pad": 0.0,
+        "Total": 40.2
+      },
+      "top_vcd_breakdown_mw": {
+        "Sequential": 3.57,
+        "Combinational": 9.87,
+        "Clock": 13.4,
+        "Macro": 19.7,
+        "Pad": 0.0,
+        "Total": 46.5
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "e15-asap7-mac-sta-timing-closure",
+  "track": "E",
+  "domain": "arithmetic_dsp",
+  "hardware_domain": "general_datapath",
+  "design_family": "generic",
+  "title": "7nm ASAP7 双角（SS/FF）MAC 归约与缩放饱和单元 Global-Route STA 时序与面积收敛",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "task_kind": "refactor",
+  "split": "public",
+  "gates": [
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "heldout_version": "v2.0",
+  "starter_dir": "starter",
+  "agent_timeout_sec": 2100,
+  "tool_contract": {
+    "lint_profile": "standard",
+    "timeout_sec": 120
+  },
+  "constraints": {
+    "pdk": "asap7",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 1720.0,
+    "max_area_um2": 680.0,
+    "max_grt_overflow": 0
+  },
+  "weight": 3.0
+}

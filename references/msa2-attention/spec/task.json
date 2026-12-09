@@ -1,0 +1,41 @@
+{
+  "task_id": "msa2-attention",
+  "track": "F",
+  "domain": "ai_accelerator",
+  "design_family": "msa2-attention",
+  "title": "MSA2 主分支注意力核全尺寸端到端设计（128 头 / 2048 token，预旋转 FP8 KV / BF16 输出）",
+  "version": "1.0.0",
+  "status": "reference_only",
+  "difficulty": "frontier",
+  "task_kind": "end_to_end",
+  "top_module": "msa2_attention",
+  "gates": [
+    "G1",
+    "G1b",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "optional_gates": [
+    "G5"
+  ],
+  "constraints": {
+    "clock_period_ps": 2000,
+    "response_window_W": 2580000,
+    "response_window_formula": "N_pages * 20000 + 20000",
+    "max_stdcell_area_um2": 150000,
+    "max_macro_bytes": 262144
+  },
+  "error_budget": {
+    "atol": 0.0005,
+    "rtol": 0.01,
+    "gain_err": 0.0005,
+    "zero_nan_inf": true,
+    "status": "calibrated"
+  },
+  "heldout_version": "v3",
+  "split": "public",
+  "agent_timeout_sec": 3600,
+  "weight": 0.0,
+  "scored": false
+}

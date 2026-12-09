@@ -1,0 +1,86 @@
+# 仿真与覆盖率中间产物（仅保留精简报告 COVERAGE_REPORT.md / coverage_summary.json / g2b_summary.json）
+sim_build/
+obj_dir/
+results.xml
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.ghw
+*.vvp
+coverage.dat
+annotated/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# 形式化验证与等价性检查中间产物（SymbiYosys / Yosys / EQY；仅保留 formal_summary.json / FORMAL_REPORT.md）
+**/formal/work/
+**/formal/*_prove*/
+**/formal/*_cover*/
+**/formal/*_bmc*/
+**/formal/dpv*/
+**/formal/fpv*/
+eqy_work/
+*.il
+*.smt2
+*.smtc
+*.aig
+*.yw
+*.ywa
+*.aim
+status.sqlite
+status.sqlite-*
+
+# 物理实现中间产物（ORFS / OpenROAD / KLayout）
+*.gds
+*.odb
+*.spef
+*.def
+*.sdf
+*.rpt
+*.rdb
+orfs_work/
+
+# FPGA 综合与上板构建中间产物（Vivado）
+.Xil/
+vivado*.log
+vivado*.jou
+*.jou
+*.str
+*.dcp
+*.bit
+*.hwh
+*.xsa
+*.ltx
+*.xpr
+*.pb
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+
+# 评测运行中间产物（results/ 仅提交 metrics.json / summary.json 等精简指标）
+results/**/work/
+results/**/sim/
+results/**/pnr/
+results/**/fpga/
+results/**/g1/
+results/**/g1b/
+
+# 本地临时开发与本地 Agent 规则/技能（草稿、开发日志、临时脚本、个人 Agent 配置，永不入库）
+dev/
+**/devlog/
+.agents/
+AGENTS.md
+
+# 隐藏评测资产（评测方私有，从 chip-design-arena-hidden 克隆到 private/）
+private/
+tasks/*/heldout/
+tasks/*/vip/
+tasks/*/reference_rtl/
+tasks/*/mutants/
+tasks/*/grading/
+grader/

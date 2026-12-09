@@ -1,0 +1,24 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode bmc
+prove: depth 5
+cover: mode cover
+cover: depth 5
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -sv -formal msa2_luts.sv dpv03_exp.sv
+prep -top dpv03_exp
+flatten
+memory_map
+opt_clean
+opt_merge
+
+[files]
+../rtl/msa2_luts.sv
+dpv03_exp.sv

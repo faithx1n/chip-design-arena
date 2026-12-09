@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "task_id": "f18-mixed-prec-fp8-to-fp16-pipe",
+  "description": "Public smoke cases for 8-lane OCP FP8 E4M3FN to IEEE-754 FP16 pipeline.",
+  "groups": [
+    {
+      "name": "smoke_unit_dot_plus_bias",
+      "beats": [
+        {
+          "a": [
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          "b": [
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56
+          ]
+        }
+      ],
+      "scale_q4_12": 4096,
+      "bias_q8_8": 512,
+      "expected_fp16": "0x4900"
+    },
+    {
+      "name": "smoke_nan_zeroed",
+      "beats": [
+        {
+          "a": [
+            127,
+            255,
+            127,
+            255,
+            0,
+            0,
+            0,
+            0
+          ],
+          "b": [
+            126,
+            126,
+            126,
+            126,
+            126,
+            126,
+            126,
+            126
+          ]
+        }
+      ],
+      "scale_q4_12": 4096,
+      "bias_q8_8": 0,
+      "expected_fp16": "0x0000"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "c03-online-softmax-core",
+  "track": "C",
+  "domain": "ai_accelerator",
+  "design_family": "msa2-attention",
+  "title": "多页流式 Online Softmax 归一化累加器（-inf 初始化与全局 m_new 权重缩放）RTL",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "agent_timeout_sec": 2400,
+  "task_kind": "from_scratch",
+  "top_module": "online_softmax_core",
+  "gates": [
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "heldout_version": "v2.0",
+  "split": "public",
+  "constraints": {
+    "pdk": "sky130hd",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 42000.0,
+    "max_area_um2": 55000.0,
+    "max_grt_overflow": 0
+  },
+  "weight": 3.0
+}

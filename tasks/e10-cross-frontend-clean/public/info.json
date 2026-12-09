@@ -1,0 +1,5 @@
+{
+  "version": "v1",
+  "clamp_range": [-2048, 2047],
+  "yosys_frontend": "read_verilog -defer -sv"
+}

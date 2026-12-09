@@ -1,0 +1,34 @@
+{
+  "comment": "V2 FP8-Mantissa MAC Pin-Inward 19-macro floorplan on 739.9x739.9um die (Core 25.0..714.8um): 10x KV on Left (MY -> all 5120 M4 pins face RIGHT into 540um center), 4x Q_RAM on Top (>=51.7um pin highways), 4x O_ACC + ML_RAM on Right (R0 -> pins face LEFT); >=19.2um channels, >=23.9um pin-free 4-edge IO ring.",
+  "macros": [
+    "fakeram_512x128",
+    "fakeram7_64x256",
+    "fakeram_2048x128",
+    "fakeram7_128x64"
+  ],
+  "placements": [
+    {"inst": "gen_qram[0].u_qram.gen_512x128.u_macro", "x": 135.0, "y": 647.0, "orient": "R0"},
+    {"inst": "gen_qram[1].u_qram.gen_512x128.u_macro", "x": 255.0, "y": 647.0, "orient": "R0"},
+    {"inst": "gen_qram[2].u_qram.gen_512x128.u_macro", "x": 375.0, "y": 647.0, "orient": "R0"},
+    {"inst": "gen_qram[3].u_qram.gen_512x128.u_macro", "x": 495.0, "y": 647.0, "orient": "R0"},
+
+    {"inst": "gen_oacc[0].u_oacc.genblk1.genblk1.genblk1.gen_2048x128.u_macro", "x": 623.0, "y": 49.0,  "orient": "R0"},
+    {"inst": "gen_oacc[1].u_oacc.genblk1.genblk1.genblk1.gen_2048x128.u_macro", "x": 623.0, "y": 245.0, "orient": "R0"},
+    {"inst": "gen_oacc[2].u_oacc.genblk1.genblk1.genblk1.gen_2048x128.u_macro", "x": 623.0, "y": 441.0, "orient": "R0"},
+    {"inst": "gen_oacc[3].u_oacc.genblk1.genblk1.genblk1.gen_2048x128.u_macro", "x": 500.0, "y": 49.0,  "orient": "R0"},
+
+    {"inst": "gen_kv_bank[0].gen_kvnr_mac[0].u_kvnr.genblk1.gen_64x256.u_macro",  "x": 50.0, "y": 49.0,  "orient": "MY"},
+    {"inst": "gen_kv_bank[0].gen_kvnr_mac[1].u_kvnr.genblk1.gen_64x256.u_macro",  "x": 50.0, "y": 115.0, "orient": "MY"},
+    {"inst": "gen_kv_bank[0].gen_kvrot_mac[0].u_kvrot.genblk1.gen_64x256.u_macro", "x": 50.0, "y": 181.0, "orient": "MY"},
+    {"inst": "gen_kv_bank[0].gen_kvrot_mac[1].u_kvrot.genblk1.gen_64x256.u_macro", "x": 50.0, "y": 247.0, "orient": "MY"},
+    {"inst": "gen_kv_bank[0].gen_kvrot_mac[2].u_kvrot.genblk1.gen_64x256.u_macro", "x": 50.0, "y": 313.0, "orient": "MY"},
+
+    {"inst": "gen_kv_bank[1].gen_kvnr_mac[0].u_kvnr.genblk1.gen_64x256.u_macro",  "x": 50.0, "y": 379.0, "orient": "MY"},
+    {"inst": "gen_kv_bank[1].gen_kvnr_mac[1].u_kvnr.genblk1.gen_64x256.u_macro",  "x": 50.0, "y": 445.0, "orient": "MY"},
+    {"inst": "gen_kv_bank[1].gen_kvrot_mac[0].u_kvrot.genblk1.gen_64x256.u_macro", "x": 50.0, "y": 511.0, "orient": "MY"},
+    {"inst": "gen_kv_bank[1].gen_kvrot_mac[1].u_kvrot.genblk1.gen_64x256.u_macro", "x": 50.0, "y": 577.0, "orient": "MY"},
+    {"inst": "gen_kv_bank[1].gen_kvrot_mac[2].u_kvrot.genblk1.gen_64x256.u_macro", "x": 50.0, "y": 643.0, "orient": "MY"},
+
+    {"inst": "u_mlram.genblk1.genblk1.genblk1.genblk1.gen_128x64.u_macro", "x": 670.0, "y": 660.0, "orient": "R0"}
+  ]
+}

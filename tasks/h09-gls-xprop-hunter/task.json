@@ -1,0 +1,19 @@
+{
+  "task_id": "h09-gls-xprop-hunter",
+  "track": "H",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "两级流水线 4-State GLS X-Prop 检出（阻断 0*X=X 与无效流水级 X 泄漏，禁止复位数据阵列）",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "debug",
+  "top_module": "pipe_xprop_dut",
+  "starter_dir": "starter/",
+  "gates": [
+    "G5b"
+  ],
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

@@ -1,0 +1,7 @@
+{
+  "version": "v1",
+  "sby_engine": "smtbmc bitwuzla",
+  "depth": 16,
+  "top_module": "fpv_tx_framer",
+  "note": "Submit fpv_tx_framer.sv proving 4-beat output conservation, m_tlast only on 4th beat, m_tlast strictly after s_tlast, clean back-to-back 2nd transaction, and cover witness of 2 back-to-back transactions."
+}

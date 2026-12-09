@@ -1,0 +1,7 @@
+{
+  "version": "v1",
+  "sim_tool": "iverilog -g2012",
+  "synth_audit": "yosys (0 latches, reset_ff_bits <= 80)",
+  "top_module": "pipe_xprop_dut",
+  "note": "Fix pipe_xprop_dut.sv to eliminate both 0*X=X and unmasked invalid pipeline stage X leakage under 4-state iverilog simulation without resetting the 256-bit rf_mem array."
+}

@@ -1,0 +1,8 @@
+{
+  "version": "v1",
+  "tool": "eqy",
+  "top_module": "alu_core",
+  "gold_file": "alu_core.sv",
+  "gate_file": "alu_core_gate.v",
+  "note": "Submit lec.eqy containing valid [gold], [gate], and [strategy ...] sections comparing alu_core.sv against alu_core_gate.v."
+}

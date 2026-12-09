@@ -1,0 +1,39 @@
+{
+  "description": "Public smoke test program for rv32i_pipe_core: simple ADDI/ADD RAW chain + SW/LW + halt loop.",
+  "reset_pc": "0x00000000",
+  "halt_pc": "0x00000024",
+  "imem_words": [
+    "0x00500093",
+    "0x00a00113",
+    "0x002081b3",
+    "0x00302023",
+    "0x00002203",
+    "0x00120293",
+    "0x00500013",
+    "0x00000013",
+    "0x00000013",
+    "0x0000006f"
+  ],
+  "assembly_notes": [
+    "0x00: addi x1, x0, 5",
+    "0x04: addi x2, x0, 10",
+    "0x08: add  x3, x1, x2   # x3 = 15 (RAW EX->EX)",
+    "0x0c: sw   x3, 0(x0)    # mem[0] = 15",
+    "0x10: lw   x4, 0(x0)    # x4 = 15",
+    "0x14: addi x5, x4, 1    # x5 = 16 (Load-Use hazard!)",
+    "0x18: addi x0, x0, 5    # write to x0 must stay 0 (commit_rd_we=0)",
+    "0x1c: nop",
+    "0x20: nop",
+    "0x24: jal  x0, 0        # halt_pc"
+  ],
+  "expected_final_regs": {
+    "x1": 5,
+    "x2": 10,
+    "x3": 15,
+    "x4": 15,
+    "x5": 16
+  },
+  "expected_dmem_words": {
+    "0x00000000": "0x0000000f"
+  }
+}

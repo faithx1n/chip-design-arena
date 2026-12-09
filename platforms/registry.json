@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1",
+  "pdk_catalog": {
+    "sky130hd": {
+      "node": "130nm",
+      "foundry": "SkyWater (open silicon)",
+      "role": "Mature-node control/datapath/IO and streaming RTL timing closure (50-250 MHz)",
+      "time_unit": "1ns",
+      "sta_modes": ["synth_sta"]
+    },
+    "nangate45": {
+      "node": "45nm",
+      "foundry": "FreePDK45 / Nangate45",
+      "role": "Mid-node pipeline, arithmetic tree, and cache/memory-subsystem PPA closure (250-600 MHz)",
+      "time_unit": "1ns",
+      "sta_modes": ["synth_sta"]
+    },
+    "asap7": {
+      "node": "7nm FinFET",
+      "foundry": "ASAP7 predictive PDK",
+      "role": "Advanced-node high-frequency arithmetic, gate-level ECO, and OpenROAD global-route parasitic STA (500 MHz-1.2 GHz)",
+      "time_unit": "1ps",
+      "sta_modes": ["synth_sta", "global_route_sta"]
+    }
+  },
+  "fpga_targets": {
+    "status": "optional_extension",
+    "role": "Optional hardware-in-the-loop prototyping (outside 7-track automated leaderboard)",
+    "targets": {
+      "amd_kv260": {
+        "family": "Zynq UltraScale+ MPSoC (xck26-sfvc784-2LV-c)",
+        "toolchain": "Vivado",
+        "metrics": ["lut", "ff", "dsp", "bram", "wns_ns", "fmax_mhz"]
+      },
+      "openfpga_nextpnr": {
+        "family": "Lattice ECP5 / iCE40 (open-source fallback)",
+        "toolchain": "Yosys + nextpnr",
+        "metrics": ["luts", "ffs", "bram", "fmax_mhz"]
+      }
+    }
+  },
+  "platforms": [
+    {
+      "hardware_domain": "msa2_attention",
+      "category": "ai_accelerator",
+      "description": "Multi-head Sparse Attention (MSA2) streaming hardware accelerator subsystem (multi-module SystemVerilog RTL with dual-target ASIC FakeRAM / FPGA BRAM memory wrapper)",
+      "targets": {
+        "asic_pdk": "asap7",
+        "fpga_board": "amd_kv260"
+      },
+      "snapshots": [
+        {
+          "version": "v2.0",
+          "path": "platforms/msa2_attention/snapshots/v2.0",
+          "status": "frozen",
+          "manifest": "platforms/msa2_attention/snapshots/v2.0/MANIFEST.sha256",
+          "top_module": "msa2_attention",
+          "rtl_modules": 10
+        },
+        {
+          "version": "v3.0",
+          "path": "platforms/msa2_attention/snapshots/v3.0",
+          "status": "frozen",
+          "manifest": "platforms/msa2_attention/snapshots/v3.0/MANIFEST.sha256",
+          "top_module": "msa2_attention",
+          "rtl_modules": 9
+        }
+      ]
+    }
+  ]
+}

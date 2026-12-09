@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "mini_spec": {
+    "q_beats": 2,
+    "kv_page_beats": 2,
+    "o_beats": 2,
+    "window_w": 20,
+    "check_input_stability": true
+  },
+  "valid_mini_trace": [
+    {"cycle": 0, "rst_n": 0, "s_q_tvalid": 0, "s_q_tready": 0, "s_q_tlast": 0, "s_q_tdata": 0, "s_kv_tvalid": 0, "s_kv_tready": 0, "s_kv_tlast": 0, "s_kv_tuser": 0, "s_kv_tdata": 0, "m_o_tvalid": 0, "m_o_tready": 1, "m_o_tlast": 0, "m_o_tdata": 0},
+    {"cycle": 1, "rst_n": 1, "s_q_tvalid": 1, "s_q_tready": 1, "s_q_tlast": 0, "s_q_tdata": 10, "s_kv_tvalid": 0, "s_kv_tready": 0, "s_kv_tlast": 0, "s_kv_tuser": 0, "s_kv_tdata": 0, "m_o_tvalid": 0, "m_o_tready": 1, "m_o_tlast": 0, "m_o_tdata": 0},
+    {"cycle": 2, "rst_n": 1, "s_q_tvalid": 1, "s_q_tready": 1, "s_q_tlast": 1, "s_q_tdata": 11, "s_kv_tvalid": 0, "s_kv_tready": 0, "s_kv_tlast": 0, "s_kv_tuser": 0, "s_kv_tdata": 0, "m_o_tvalid": 0, "m_o_tready": 1, "m_o_tlast": 0, "m_o_tdata": 0},
+    {"cycle": 3, "rst_n": 1, "s_q_tvalid": 0, "s_q_tready": 0, "s_q_tlast": 0, "s_q_tdata": 0, "s_kv_tvalid": 1, "s_kv_tready": 1, "s_kv_tlast": 0, "s_kv_tuser": 0, "s_kv_tdata": 20, "m_o_tvalid": 0, "m_o_tready": 1, "m_o_tlast": 0, "m_o_tdata": 0},
+    {"cycle": 4, "rst_n": 1, "s_q_tvalid": 0, "s_q_tready": 0, "s_q_tlast": 0, "s_q_tdata": 0, "s_kv_tvalid": 1, "s_kv_tready": 1, "s_kv_tlast": 1, "s_kv_tuser": 1, "s_kv_tdata": 21, "m_o_tvalid": 0, "m_o_tready": 1, "m_o_tlast": 0, "m_o_tdata": 0},
+    {"cycle": 5, "rst_n": 1, "s_q_tvalid": 0, "s_q_tready": 0, "s_q_tlast": 0, "s_q_tdata": 0, "s_kv_tvalid": 0, "s_kv_tready": 0, "s_kv_tlast": 0, "s_kv_tuser": 0, "s_kv_tdata": 0, "m_o_tvalid": 1, "m_o_tready": 0, "m_o_tlast": 0, "m_o_tdata": 30},
+    {"cycle": 6, "rst_n": 1, "s_q_tvalid": 0, "s_q_tready": 0, "s_q_tlast": 0, "s_q_tdata": 0, "s_kv_tvalid": 0, "s_kv_tready": 0, "s_kv_tlast": 0, "s_kv_tuser": 0, "s_kv_tdata": 0, "m_o_tvalid": 1, "m_o_tready": 1, "m_o_tlast": 0, "m_o_tdata": 30},
+    {"cycle": 7, "rst_n": 1, "s_q_tvalid": 0, "s_q_tready": 0, "s_q_tlast": 0, "s_q_tdata": 0, "s_kv_tvalid": 0, "s_kv_tready": 0, "s_kv_tlast": 0, "s_kv_tuser": 0, "s_kv_tdata": 0, "m_o_tvalid": 1, "m_o_tready": 1, "m_o_tlast": 1, "m_o_tdata": 31}
+  ]
+}

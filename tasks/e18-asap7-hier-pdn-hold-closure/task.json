@@ -1,0 +1,21 @@
+{
+  "task_id": "e18-asap7-hier-pdn-hold-closure",
+  "track": "E",
+  "domain": "ai_accelerator",
+  "design_family": "msa2-attention",
+  "title": "7nm ASAP7 层次化异构宏（M5 硬核 + M4 FakeRAM）混合 PDN 供电与跨宏 Hold 收敛",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "task_kind": "pnr_closure",
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "entrypoint": "pdn_hier.tcl",
+  "heldout_version": "v2.0",
+  "split": "public",
+  "agent_timeout_sec": 1800,
+  "weight": 3.0
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "b02-asymmetric-page-buffer",
+  "track": "B",
+  "domain": "memory_subsystem",
+  "design_family": "msa2-attention",
+  "title": "非对称 KV 页缓冲压缩建模与 24-bit Q10.12 + FP8 精确编解码",
+  "version": "1.0.0",
+  "difficulty": "easy",
+  "task_kind": "modeling",
+  "gates": [
+    "G0"
+  ],
+  "entrypoint": "page_buffer.py",
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 600,
+  "weight": 1.0
+}

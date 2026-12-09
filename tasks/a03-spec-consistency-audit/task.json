@@ -1,0 +1,18 @@
+{
+  "task_id": "a03-spec-consistency-audit",
+  "track": "A",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "规格、验收标准、VIP 与双向追溯矩阵一致性自动审计",
+  "version": "1.0.0",
+  "difficulty": "easy",
+  "task_kind": "spec_audit",
+  "gates": [
+    "G1"
+  ],
+  "entrypoint": "spec_auditor.py",
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 600,
+  "weight": 1.0
+}

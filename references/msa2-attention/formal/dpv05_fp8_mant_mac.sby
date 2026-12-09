@@ -1,0 +1,20 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode bmc
+prove: depth 1
+cover: mode cover
+cover: depth 1
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal -sv kv_dequant_unit.sv dpv05_fp8_mant_mac.sv
+prep -top dpv05_fp8_mant_mac
+
+[files]
+../rtl/kv_dequant_unit.sv
+dpv05_fp8_mant_mac.sv

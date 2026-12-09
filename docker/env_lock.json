@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "env_version": "v1.2",
+  "locked_at": "2026-12-08",
+  "description": "Chip Design Arena 正式评测锁版本工具链清单（含原生 OpenROAD 与 Sky130 130nm / Nangate45 45nm / ASAP7 7nm 三代工艺库及 Global-Route 寄生估算脚本）",
+  "images": {
+    "eda": {
+      "ref": "chip-eval-eda:v1.2",
+      "digest": null,
+      "dockerfile": "docker/Dockerfile.eda",
+      "scope": "全独立赛道、三代 PDK OpenSTA 及 OpenROAD Global-Route 寄生估算 STA（Python / Verilator / Yosys / SBY / EQY / Bitwuzla / Icarus / cocotb / OpenROAD + Sky130/Nangate45/ASAP7）"
+    },
+    "orfs": {
+      "ref": "openroad/orfs@sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd",
+      "digest": "sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd",
+      "scope": "旗舰端到端任务 msa2-attention 及 Tier-2 ORFS ASAP7 P&R 签核"
+    }
+  },
+  "pdks": {
+    "sky130hd": {"node": "130nm", "time_unit": "1ns", "source": "openroad/orfs@sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd"},
+    "nangate45": {"node": "45nm", "time_unit": "1ns", "source": "openroad/orfs@sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd"},
+    "asap7": {"node": "7nm", "time_unit": "1ps", "source": "openroad/orfs@sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd"}
+  },
+  "tools": {
+    "os_prefix": "Ubuntu 24.04",
+    "python_prefix": "3.12.",
+    "verilator_prefix": "Verilator 5.042",
+    "oss_cad_suite_version": "20261206",
+    "yosys_prefix": "Yosys 0.71+211",
+    "sby_prefix": "SBY v0.71",
+    "eqy_prefix": "EQY v0.71",
+    "bitwuzla_prefix": "0.9.1",
+    "iverilog_prefix": "Icarus Verilog version 14.0"
+  },
+  "python_packages": {
+    "cocotb": "2.1.0",
+    "numpy": "1.26.4",
+    "pytest": "9.2.0",
+    "packaging": "26.4",
+    "PyYAML": "6.0.1"
+  }
+}

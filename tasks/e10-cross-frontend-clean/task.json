@@ -1,0 +1,25 @@
+{
+  "task_id": "e10-cross-frontend-clean",
+  "track": "E",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "跨工具前端综合治理（零 return 阻塞 / 零 Latch / 零 -Wall 告警）",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "refactor",
+  "top_module": "dirty_fsm_unit",
+  "starter_dir": "starter/",
+  "tool_contract": {
+    "lint_profile": "strict_wall",
+    "yosys_defer": true
+  },
+  "gates": [
+    "G1",
+    "G2",
+    "G4"
+  ],
+  "heldout_version": "v1",
+  "split": "public_demo",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

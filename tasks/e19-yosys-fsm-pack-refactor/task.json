@@ -1,0 +1,20 @@
+{
+  "task_id": "e19-yosys-fsm-pack-refactor",
+  "track": "E",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "综合友好 RTL 重构：消除 2D 未打包数组与 FSM 耦合引发的 Yosys 展开/提取爆炸",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "refactor",
+  "top_module": "lane_accum_top",
+  "starter_dir": "starter/",
+  "gates": [
+    "G1",
+    "G2"
+  ],
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 1200,
+  "weight": 2.0
+}

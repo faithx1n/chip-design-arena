@@ -1,0 +1,33 @@
+{
+  "task_id": "f19-mesh-vc-wormhole-router",
+  "track": "F",
+  "domain": "noc_router",
+  "design_family": "generic",
+  "title": "2D-Mesh 5 端口 × 2 虚通道（VC）信用流控虫洞 NoC 路由器零起手设计与 7nm ASAP7 签核",
+  "version": "1.0.0",
+  "difficulty": "hard",
+  "agent_timeout_sec": 2400,
+  "task_kind": "from_scratch",
+  "top_module": "noc_vc_router",
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "tool_contract": {
+    "require_4state_icarus": true
+  },
+  "constraints": {
+    "pdk": "asap7",
+    "sta_mode": "global_route_sta",
+    "corners": "ss_ff",
+    "clock_period_ps": 4250.0,
+    "max_area_um2": 1600.0,
+    "max_grt_overflow": 0
+  },
+  "heldout_version": "v2.0",
+  "split": "public",
+  "weight": 3.0
+}

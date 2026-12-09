@@ -1,0 +1,18 @@
+{
+  "task_id": "d02-property-invariant-tests",
+  "track": "D",
+  "domain": "ai_accelerator",
+  "design_family": "msa2-attention",
+  "title": "RoPE / Softmax / Attention 独立性质不变量测试套件",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "verification",
+  "entrypoint": "test_invariants.py",
+  "gates": [
+    "G2"
+  ],
+  "heldout_version": "v1",
+  "split": "public_demo",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

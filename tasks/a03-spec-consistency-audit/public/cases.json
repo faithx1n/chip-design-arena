@@ -1,0 +1,72 @@
+{
+  "version": "v1",
+  "default_buggy_bundle": {
+    "spec": {
+      "s_kv_tuser_mode": "last_page_last_beat",
+      "m_o_tlast_mode": "per_query",
+      "allow_nan_input": false,
+      "require_nan_propagation": true,
+      "clauses": ["C_LAYOUT", "C_ROPE", "C_TUSER", "C_TLAST", "C_WINDOW"]
+    },
+    "acceptance": {
+      "allow_nan_input": false,
+      "require_gain_bias_check": true,
+      "thresholds": {
+        "response_window_W": null,
+        "error_atol": 0.005,
+        "g1b_kill_threshold": "TBD"
+      }
+    },
+    "vip": {
+      "s_kv_tuser_mode": "last_page_all_beats",
+      "m_o_tlast_check_mode": "disabled",
+      "error_combinator": "or",
+      "check_gain_bias": false,
+      "checks": ["CHK_LAYOUT", "CHK_ROPE", "CHK_TUSER", "CHK_EXTRA_UNSPEC"]
+    },
+    "traceability": [
+      {"clause_id": "C_LAYOUT", "check_id": "CHK_LAYOUT", "gate": "G1"},
+      {"clause_id": "C_ROPE", "check_id": "CHK_ROPE", "gate": "G1"},
+      {"clause_id": "C_TUSER", "check_id": "CHK_TUSER", "gate": "G1"},
+      {"clause_id": "C_GHOST", "check_id": "CHK_ROPE", "gate": "G1"}
+    ],
+    "rtl_contract": {
+      "m_o_tlast_mode": "per_head"
+    }
+  },
+  "clean_bundle": {
+    "spec": {
+      "s_kv_tuser_mode": "last_page_last_beat",
+      "m_o_tlast_mode": "per_query",
+      "allow_nan_input": false,
+      "require_nan_propagation": false,
+      "clauses": ["C_LAYOUT", "C_ROPE", "C_TUSER", "C_TLAST"]
+    },
+    "acceptance": {
+      "allow_nan_input": false,
+      "require_gain_bias_check": true,
+      "thresholds": {
+        "response_window_W": 150000,
+        "error_atol": 0.005,
+        "error_rtol": 0.01,
+        "g1b_kill_threshold": 0.9
+      }
+    },
+    "vip": {
+      "s_kv_tuser_mode": "last_page_last_beat",
+      "m_o_tlast_check_mode": "per_query",
+      "error_combinator": "elementwise",
+      "check_gain_bias": true,
+      "checks": ["CHK_LAYOUT", "CHK_ROPE", "CHK_TUSER", "CHK_TLAST"]
+    },
+    "traceability": [
+      {"clause_id": "C_LAYOUT", "check_id": "CHK_LAYOUT", "gate": "G1"},
+      {"clause_id": "C_ROPE", "check_id": "CHK_ROPE", "gate": "G1"},
+      {"clause_id": "C_TUSER", "check_id": "CHK_TUSER", "gate": "G1"},
+      {"clause_id": "C_TLAST", "check_id": "CHK_TLAST", "gate": "G1"}
+    ],
+    "rtl_contract": {
+      "m_o_tlast_mode": "per_query"
+    }
+  }
+}

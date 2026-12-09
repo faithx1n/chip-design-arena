@@ -1,0 +1,65 @@
+[
+  {
+    "name": "random",
+    "pages": 128,
+    "desc": "128页全尺寸高斯随机",
+    "o_max_abs": 0.2879313487996443,
+    "bf16_quant_max_abs": 0.0008233217663592418
+  },
+  {
+    "name": "all_zero",
+    "pages": 4,
+    "desc": "4页全零输入边界",
+    "o_max_abs": 0.0,
+    "bf16_quant_max_abs": 0.0
+  },
+  {
+    "name": "extreme",
+    "pages": 4,
+    "desc": "4页±448极值对抗",
+    "o_max_abs": 448.0,
+    "bf16_quant_max_abs": 0.3333333333333144
+  },
+  {
+    "name": "block_boundary",
+    "pages": 16,
+    "desc": "16页首尾token极值边界",
+    "o_max_abs": 448.0,
+    "bf16_quant_max_abs": 0.6798671092914788
+  },
+  {
+    "name": "outliers",
+    "pages": 8,
+    "desc": "8页离群通道±448与小背景混合",
+    "o_max_abs": 448.0000000000001,
+    "bf16_quant_max_abs": 0.49869851697832246
+  },
+  {
+    "name": "all_negative",
+    "pages": 8,
+    "desc": "8页全负值防增益偏置",
+    "o_max_abs": 1.1043998006579352,
+    "bf16_quant_max_abs": 0.0038985239659024007
+  },
+  {
+    "name": "sharp_softmax",
+    "pages": 8,
+    "desc": "8页尖峰Softmax",
+    "o_max_abs": 2.75,
+    "bf16_quant_max_abs": 0.003420542473760335
+  },
+  {
+    "name": "varlen_short",
+    "pages": 3,
+    "desc": "3页短序列变长",
+    "o_max_abs": 1.1742868132916775,
+    "bf16_quant_max_abs": 0.0024118132916775004
+  },
+  {
+    "name": "subnormal_tiny",
+    "pages": 4,
+    "desc": "4页FP8次正规极小值",
+    "o_max_abs": 0.004394656981968098,
+    "bf16_quant_max_abs": 3.021694571503364e-07
+  }
+]

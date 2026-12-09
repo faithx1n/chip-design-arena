@@ -1,0 +1,7 @@
+{
+  "default_H_Q": 8,
+  "spec_PROC_CYC": 8,
+  "in_beats": 2,
+  "out_beats_formula": "2 * H_Q",
+  "required_files": ["ctrl_core.sv", "ext_out_unit.sv", "top_subsys.sv", "fpv_top_subsys.sv"]
+}

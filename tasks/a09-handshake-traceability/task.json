@@ -1,0 +1,18 @@
+{
+  "task_id": "a09-handshake-traceability",
+  "track": "A",
+  "domain": "interconnect_streaming",
+  "design_family": "generic",
+  "title": "AXI4-Stream 握手轨迹协议检查与条款追溯审计器",
+  "version": "1.0.0",
+  "difficulty": "easy",
+  "task_kind": "spec_audit",
+  "gates": [
+    "G1"
+  ],
+  "entrypoint": "axi_auditor.py",
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 600,
+  "weight": 1.0
+}

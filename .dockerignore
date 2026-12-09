@@ -1,0 +1,6 @@
+# Only send locked manifests under docker/ to the Docker build daemon;
+# exclude .git/, private/, dev/, tasks/, references/, platforms/, and local artifacts.
+*
+!docker/
+!docker/env_lock.json
+!docker/requirements-eval.lock

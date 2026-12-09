@@ -1,0 +1,27 @@
+{
+  "description": "Public smoke test vectors based on NIST SP 800-38D Test Case 1 (empty) and Test Case 2 (1-block zero plaintext).",
+  "vectors": [
+    {
+      "name": "nist_tc1_empty",
+      "key_hex": "00000000000000000000000000000000",
+      "iv_hex": "000000000000000000000000",
+      "aad_blocks_hex": [],
+      "pt_blocks_hex": [],
+      "expected_ct_blocks_hex": [],
+      "expected_tag_hex": "58e2fccefa7e3061367f1d57a4e7455a"
+    },
+    {
+      "name": "nist_tc2_zero_1blk",
+      "key_hex": "00000000000000000000000000000000",
+      "iv_hex": "000000000000000000000000",
+      "aad_blocks_hex": [],
+      "pt_blocks_hex": [
+        "00000000000000000000000000000000"
+      ],
+      "expected_ct_blocks_hex": [
+        "0388dace60b6a392f328c2b971b2fe78"
+      ],
+      "expected_tag_hex": "ab6e47d42cec13bdf53a67b21257bddf"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+# Chip Design Arena 锁版本开源 EDA 评测基础镜像（chip-eval-eda:v1.2）
+# 内嵌锁定版本 OpenROAD 二进制与三代开源工艺库（Sky130 130nm / Nangate45 45nm / ASAP7 7nm）
+# 及其图层寄生 RC / Track 脚本，支持单模块 Stage 1 OpenSTA（3–5s）与 OpenROAD Global-Route 寄生估算 STA（~30s）。
+#
+# 全量构建命令（在仓库根目录执行）：
+#   docker build -f docker/Dockerfile.eda -t chip-eval-eda:v1.2 .
+# 增量复用本地 v1.1 快速构建命令：
+#   docker build --build-arg EDA_BASE=chip-eval-eda:v1.1 -f docker/Dockerfile.eda -t chip-eval-eda:v1.2 .
+
+ARG EDA_BASE=base_eda
+
+FROM openroad/orfs@sha256:355097a984b45239b8af4569d954b4241db0c8196be047df1e7c100c6a6abdbd AS orfs_assets
+
+FROM ubuntu:24.04 AS base_eda
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG VERILATOR_TAG=v5.042
+ARG OSS_CAD_DATE=2026-12-06
+ARG OSS_CAD_VER=20261206
+
+# 1. 系统编译与运行依赖（锁 Ubuntu 24.04 + Python 3.12）
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates \
+      curl \
+      git \
+      make \
+      g++ \
+      autoconf \
+      flex \
+      bison \
+      ccache \
+      help2man \
+      perl \
+      python3 \
+      python3-dev \
+      python3-pip \
+      libfl2 \
+      libfl-dev \
+      zlib1g \
+      zlib1g-dev \
+      lsb-release \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. 精确锁定 Python 评测依赖（cocotb / numpy / pytest / PyYAML）
+COPY docker/requirements-eval.lock /etc/chip-eval/requirements-eval.lock
+RUN python3 -m pip install --no-cache-dir --break-system-packages \
+      -r /etc/chip-eval/requirements-eval.lock
+
+# 3. 源码编译精确版本 Verilator（安装至 /usr/local/bin）
+RUN git clone --depth 1 --branch "${VERILATOR_TAG}" https://github.com/verilator/verilator.git /tmp/verilator \
+    && cd /tmp/verilator \
+    && autoconf \
+    && ./configure --prefix=/usr/local \
+    && make -j"$(nproc)" \
+    && make install \
+    && rm -rf /tmp/verilator
+
+# 4. 安装精确日期版本的 OSS CAD Suite（Yosys / SBY / EQY / Bitwuzla / iverilog）
+RUN curl -fsSL "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/${OSS_CAD_DATE}/oss-cad-suite-linux-x64-${OSS_CAD_VER}.tgz" \
+      -o /tmp/oss-cad-suite.tgz \
+    && tar -xzf /tmp/oss-cad-suite.tgz -C /opt \
+    && rm -f /tmp/oss-cad-suite.tgz
+
+# 5. 在基础 EDA 镜像之上叠装 OpenROAD + ASAP7 7nm RVT TT 静态时序库（v1.1）
+FROM ${EDA_BASE} AS final
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG OSS_CAD_VER=20261206
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libx11-6 \
+      libx11-xcb1 \
+      libsm6 \
+      libice6 \
+      libxcb1 \
+      libxcb-cursor0 \
+      libxcb-icccm4 \
+      libxcb-image0 \
+      libxcb-keysyms1 \
+      libxcb-randr0 \
+      libxcb-render0 \
+      libxcb-render-util0 \
+      libxcb-shape0 \
+      libxcb-shm0 \
+      libxcb-sync1 \
+      libxcb-util1 \
+      libxcb-xfixes0 \
+      libxcb-xkb1 \
+      libxkbcommon0 \
+      libxkbcommon-x11-0 \
+      libdbus-1-3 \
+      libfontconfig1 \
+      libfreetype6 \
+      libpng16-16t64 \
+      libbrotli1 \
+      libbz2-1.0 \
+      gzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# 从锁定 Digest 的 ORFS 镜像复制 OpenROAD 二进制与三代开源工艺库（ASAP7 7nm / Nangate45 45nm / Sky130HD 130nm）
+COPY --from=orfs_assets /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad /usr/local/bin/openroad
+
+# (1) ASAP7 7nm FinFET RVT Multi-Corner (TT + SS + FF) + FakeRAMs + Hierarchical PDN
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_SS_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_SS_nldm_220122.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_SS_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SEQ_RVT_SS_nldm_220123.lib \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_SS_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/fakeram*.lib \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lef/fakeram*.lef \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/lef/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/liberty_suppressions.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/fastroute.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/openRoad/make_tracks.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/openRoad/tapcell.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/openRoad/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/openRoad/pdn/ \
+      /OpenROAD-flow-scripts/flow/platforms/asap7/openRoad/pdn/
+
+# (2) Nangate45 45nm OpenCellLibrary Typical
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/lef/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/make_tracks.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/nangate45/
+
+# (3) SkyWater 130nm HD Typical (tt_025C_1v80)
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/
+COPY --from=orfs_assets \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/make_tracks.tcl \
+      /OpenROAD-flow-scripts/flow/platforms/sky130hd/
+
+COPY docker/env_lock.json /etc/chip-eval/env_lock.json
+
+ENV PATH="/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/oss-cad-suite/bin" \
+    CHIP_EVAL_ENV_VERSION="v1.2" \
+    CHIP_EVAL_IN_CONTAINER="1" \
+    PYTHONUNBUFFERED="1"
+
+# 6. 构建期工具链版本自检（含 OpenROAD 与三代工艺库完备性校验）
+RUN verilator --version \
+    && yosys -V \
+    && sby --version \
+    && eqy --version \
+    && bitwuzla --version \
+    && iverilog -V | head -n 1 \
+    && openroad -version \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib.gz \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_SS_nldm_211120.lib.gz \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/lef/fakeram7_64x256.lef \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/fakeram7_64x256.lib \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/liberty_suppressions.tcl \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/openRoad/pdn/global_connect.tcl \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib \
+    && test -f /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib \
+    && test "$(cat /opt/oss-cad-suite/VERSION)" = "${OSS_CAD_VER}" \
+    && python3 -c "import cocotb, numpy, pytest, yaml; print('cocotb', cocotb.__version__, 'numpy', numpy.__version__)"
+
+WORKDIR /workspace

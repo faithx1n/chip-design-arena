@@ -1,0 +1,23 @@
+{
+  "task_id": "h16-dead-proof-drift-audit",
+  "track": "H",
+  "domain": "eda_verification",
+  "design_family": "generic",
+  "title": "全绿假象下的验证范围漂移（Dead-Branch Proof）与参数断层审计修复",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "formal",
+  "top_module": "fpv_top_subsys",
+  "starter_dir": "starter/",
+  "tool_contract": {
+    "lint_profile": "strict_wall"
+  },
+  "gates": [
+    "G1",
+    "G3"
+  ],
+  "heldout_version": "v1",
+  "agent_timeout_sec": 900,
+  "weight": 2.0,
+  "split": "public"
+}

@@ -1,0 +1,89 @@
+{
+  "clean_pass": true,
+  "killed": 10,
+  "total": 10,
+  "kill_rate_pct": 100.0,
+  "wall_time_s": 519.9,
+  "mutants": [
+    {
+      "id": "m01_v_slice_offset",
+      "file": "msa2_attention.sv",
+      "desc": "Reads V from KV chunks 0..2 instead of 1..3 (wrong rotary-free value slice K[0:192] vs K[64:256])",
+      "status": "KILLED",
+      "time_s": 46.96,
+      "reason": "AssertionError: [reset_5phase_recovery] 24489 elements exceed tolerance (max_abs=6.988e+00)"
+    },
+    {
+      "id": "m02_bf16_drop_rne",
+      "file": "msa2_bf16_pack.sv",
+      "desc": "Disables BF16 RNE rounding (truncation towards zero -> ~0.39% systematic gain drop)",
+      "status": "KILLED",
+      "time_s": 67.87,
+      "reason": "AssertionError: [reset_5phase_recovery] systematic gain error 2.709e-03 > 5.000e-04"
+    },
+    {
+      "id": "m03_bfp_ds_neg_zeroed",
+      "file": "msa2_bfp_fold.sv",
+      "desc": "Drops ds < 0 downshift left-shift path in BFP32 fold (corrupts last-page spike rescale)",
+      "status": "KILLED",
+      "time_s": 110.72,
+      "reason": "AssertionError: [reset_5phase_recovery] 1974 elements exceed tolerance (max_abs=8.392e-01)"
+    },
+    {
+      "id": "m04_fp8_gain_bias",
+      "file": "kv_dequant_unit.sv",
+      "desc": "Injects ~0.2% systematic gain error on FP8 mantissa MAC unit (tests gain_err <= 5e-4)",
+      "status": "KILLED",
+      "time_s": 99.98,
+      "reason": "AssertionError: [reset_5phase_recovery] 6261 elements exceed tolerance (max_abs=3.093e-02)"
+    },
+    {
+      "id": "m05_bfp_no_gamma",
+      "file": "msa2_bfp_fold.sv",
+      "desc": "Forces gamma=1.0 in online-softmax O_ACC fold (breaks multi-page rescale)",
+      "status": "KILLED",
+      "time_s": 86.02,
+      "reason": "AssertionError: [reset_5phase_recovery] 11376 elements exceed tolerance (max_abs=5.158e+00)"
+    },
+    {
+      "id": "m06_b2b_stale_first_page",
+      "file": "msa2_ctrl_fsm.sv",
+      "desc": "Forgets to reset first_page <= 1 between queries (Q1 passes, B2B Q2 fails)",
+      "status": "KILLED",
+      "time_s": 95.57,
+      "reason": "AssertionError: [prop_zero_q_uniform_mean] 24576 elements exceed tolerance (max_abs=1.220e+00)"
+    },
+    {
+      "id": "m07_score_wrong_scale",
+      "file": "msa2_mac_lane.sv",
+      "desc": "Wrong 1/sqrt(256) score shift (>>> 9 instead of >>> 10)",
+      "status": "KILLED",
+      "time_s": 98.81,
+      "reason": "AssertionError: [reset_5phase_recovery] 24278 elements exceed tolerance (max_abs=2.347e+00)"
+    },
+    {
+      "id": "m08_drain_bp_overwrite",
+      "file": "msa2_out_drain.sv",
+      "desc": "Ignores out_hold under m_o_tready=0 backpressure",
+      "status": "KILLED",
+      "time_s": 95.78,
+      "reason": "AssertionError: AXI4-Stream violation: m_o_tdata changed under backpressure (cyc 16650)"
+    },
+    {
+      "id": "m09_drain_reset_tvalid",
+      "file": "msa2_out_drain.sv",
+      "desc": "Asserts m_o_tvalid=1 during rst_n=0 (violates reset hygiene)",
+      "status": "KILLED",
+      "time_s": 4.74,
+      "reason": "AssertionError: Reset hygiene violation: m_o_tvalid != 0 at reset cycle 2"
+    },
+    {
+      "id": "m10_drain_wrong_tlast",
+      "file": "msa2_out_drain.sv",
+      "desc": "Asserts m_o_tlast 1 beat early (at b_cnt == 4 instead of 5)",
+      "status": "KILLED",
+      "time_s": 42.19,
+      "reason": "AssertionError: Output byte count mismatch: expected 49152, got 49088"
+    }
+  ]
+}

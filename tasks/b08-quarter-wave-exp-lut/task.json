@@ -1,0 +1,18 @@
+{
+  "task_id": "b08-quarter-wave-exp-lut",
+  "track": "B",
+  "domain": "arithmetic_dsp",
+  "design_family": "generic",
+  "title": "四分之一波对称 Sin/Cos 与分段线性 2^(-f) 指数 LUT 压缩建模",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "modeling",
+  "gates": [
+    "G0"
+  ],
+  "entrypoint": "lut_model.py",
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 1200,
+  "weight": 2.0
+}

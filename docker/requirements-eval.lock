@@ -1,0 +1,6 @@
+# 精确锁定的评测 Python 依赖清单（与 docker/env_lock.json v1.2 同步）
+cocotb==2.1.0
+numpy==1.26.4
+packaging==26.4
+pytest==9.2.0
+PyYAML==6.0.1

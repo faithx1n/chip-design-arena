@@ -1,0 +1,18 @@
+{
+  "task_id": "b12-fa2-bfp32-accum",
+  "track": "B",
+  "domain": "arithmetic_dsp",
+  "design_family": "msa2-attention",
+  "title": "FlashAttention-2 块浮点累加器（FA2_BFP32）位真架构模型",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "task_kind": "modeling",
+  "gates": [
+    "G0"
+  ],
+  "entrypoint": "fa2_bfp32.py",
+  "heldout_version": "v1",
+  "split": "public_demo",
+  "agent_timeout_sec": 900,
+  "weight": 2.0
+}

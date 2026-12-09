@@ -1,0 +1,18 @@
+{
+  "task_id": "a01-page-alignment-layout",
+  "track": "A",
+  "domain": "memory_subsystem",
+  "design_family": "msa2-attention",
+  "title": "MSA2 4 KiB 页对齐 FP8 E4M3 布局与 512-bit 总线拍编解码建模",
+  "version": "1.0.0",
+  "difficulty": "easy",
+  "task_kind": "spec_audit",
+  "gates": [
+    "G1"
+  ],
+  "entrypoint": "layout.py",
+  "heldout_version": "v1",
+  "split": "public",
+  "agent_timeout_sec": 600,
+  "weight": 1.0
+}

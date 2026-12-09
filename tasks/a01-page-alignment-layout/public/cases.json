@@ -1,0 +1,38 @@
+{
+  "version": "v1",
+  "geometry_cases": [
+    {
+      "h_q": 128,
+      "n_pages": 128,
+      "bus_bytes": 64,
+      "expected": {
+        "q_bytes": 32768,
+        "q_beats": 512,
+        "page_bytes": 4096,
+        "kv_page_beats": 64,
+        "kv_total_bytes": 524288,
+        "kv_total_beats": 8192,
+        "o_bytes": 49152,
+        "o_beats": 768,
+        "page_aligned": true
+      }
+    },
+    {
+      "h_q": 16,
+      "n_pages": 4,
+      "bus_bytes": 64,
+      "expected": {
+        "q_bytes": 4096,
+        "q_beats": 64,
+        "page_bytes": 4096,
+        "kv_page_beats": 64,
+        "kv_total_bytes": 16384,
+        "kv_total_beats": 256,
+        "o_bytes": 6144,
+        "o_beats": 96,
+        "page_aligned": true
+      }
+    }
+  ],
+  "endian_note": "byte 0 sits in bits [7:0] of beat 0; FP16 element (h=0, d=0) sits in bits [15:0] of beat 0"
+}
